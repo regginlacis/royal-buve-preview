@@ -21,6 +21,8 @@ const dar=()=>{pg.forEach((x,i)=>x.setAttribute('aria-pressed',i===n));const o=D
 let pask=0;pg.forEach((x,i)=>x.onclick=()=>{pask=1;clearTimeout(tm);go(i)});
 const solis=()=>{if(!document.hidden){go((c+1)%3);sol++}if(sol<3)tm=setTimeout(solis,4200)};if(kust)addEventListener('load',()=>{if(!pask)tm=setTimeout(solis,1500)});
 addEventListener('load',()=>setTimeout(()=>ain.forEach(a=>{const i=$('img',a);if(i.dataset.src){i.srcset=i.dataset.set;i.src=i.dataset.src;delete i.dataset.src}}),300))}
+// šobrīd būvējam: bilde seko rindai
+const bi=$('.bimg');if(bi)$$('.buv li button').forEach(x=>{const r=()=>{bi.src=I+P[x.dataset.obj].i+'-s.webp'};x.addEventListener('pointerenter',r);x.addEventListener('focus',r)});
 // pirms / pēc
 $$('.sld').forEach(s=>{const r=$('input',s),set=v=>{s.style.setProperty('--p',v+'%')};let pask=0;
 r.oninput=()=>{pask=1;set(r.value)};r.addEventListener('pointerdown',()=>pask=1);
@@ -49,9 +51,9 @@ const[bp,bn]=$$('.kbot button',kr);const sol=d=>{const n=sar.indexOf(akt);izv(sa
 fp.forEach(b=>b.onclick=()=>{f=b.dataset.f;fp.forEach(x=>x.setAttribute('aria-pressed',x===b));if(!der(P[akt]))akt=P.findIndex(der);z={x:W/2,y:H/2,k:1};poga();rad();zim()});
 rad();zim();let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(zim,60)}).observe(kv)}
 // projektu saraksts
-const rz=$('.rezg[data-visi]');if(rz){const li=$$('li',rz),fb=$$('.mekl button'),q=$('.mekl input'),sk2=$('.skaits');let f='*';
+const rz=$('.rezg[data-visi]');if(rz){const li=$$('li',rz),fb=$$('.mekl button'),q=$('.mekl input'),sk2=$('.skaits');let f='*',viss=0;const vel=$('.vel');vel.onclick=()=>{viss=1;fil()};
 const nor=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const fil=()=>{const w=nor(q.value.trim());let n=0;li.forEach(l=>{const p=P[+$('button',l).dataset.obj],o=(f==='*'||p.k===f||p.t===f||(f==='akt'&&p.a))&&(!w||nor([p.n,p.v,p.c,p.g].join(' ')).includes(w));l.hidden=!o;n+=o});sk2.textContent=n?`${n} ${(document.documentElement.lang==='en'?n===1:n%10===1&&n%100!==11)?t.ob1:t.obj}`:t.nav};
+const fil=()=>{const w=nor(q.value.trim());let n=0;li.forEach(l=>{const p=P[+$('button',l).dataset.obj],o=(f==='*'||p.k===f||p.t===f||(f==='akt'&&p.a))&&(!w||nor([p.n,p.v,p.c,p.g].join(' ')).includes(w));n+=o;l.hidden=!o||(!viss&&n>16)});vel.hidden=viss||n<=16;sk2.textContent=n?`${n} ${(document.documentElement.lang==='en'?n===1:n%10===1&&n%100!==11)?t.ob1:t.obj}`:t.nav};
 const lik=x=>{f=x;fb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===x));fil()};
 fb.forEach(b=>b.onclick=()=>lik(b.dataset.f));q.oninput=fil;const h=location.hash.slice(1);if(fb.some(b=>b.dataset.f===h)){lik(h);setTimeout(()=>$('#saraksts').scrollIntoView(),50)}else fil()}
 // izvēle un forma
