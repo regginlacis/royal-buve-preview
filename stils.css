@@ -297,3 +297,7 @@ footer{background:var(--grafits);color:#eef0f3;border-radius:var(--stura);paddin
 .paldies{min-height:min(78svh,760px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-top:150px}.paldies>p{color:#d5d9df;margin-top:22px}.paldies .tests{color:#fff;border-color:#e0596a;margin-top:22px}
 .piekr a{color:#eef0f3}
 .forma .tests{color:var(--tinte)}
+/* citāti pie vēstulēm; uzlecošais logs telefonā bez bildēm */
+.vest li{flex-basis:270px}.vest .cit{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--linija);font-size:16.5px;line-height:1.42}
+@media (max-width:640px){.vest li{flex-basis:246px}.pied{padding:14px 14px 14px 18px}.pied h2{font-size:21px;line-height:44px}.pied p,.pied .ptel,.pied div img{display:none}.pied .aiz2{top:14px;right:8px}
+.pied div{margin-top:8px}.pied div a{display:grid;place-items:center;text-align:center;min-height:52px;padding:6px;border:1.5px solid #5a6472;border-radius:var(--r);font-size:15px}}
