@@ -29,7 +29,9 @@ const pd=$('.pied');if(pd){let bija;try{bija=sessionStorage.rbp}catch{}
 const ciet=()=>{pd.classList.remove('atv');setTimeout(()=>pd.hidden=true,400)};$('.aiz2',pd).onclick=ciet;addEventListener('keydown',e=>{if(e.key==='Escape'&&!pd.hidden&&!dlg.open)ciet()});
 if(!bija){let gat=0,tp;const fm=$('.forma');const rada=()=>{if(gat)return;const r=fm&&fm.closest('.b').getBoundingClientRect();
 if(document.hidden||dlg.open||top.classList.contains('vala')||(r&&r.top<innerHeight&&r.bottom>0)||(fm&&[...fm.querySelectorAll('input:not([type=checkbox]),textarea')].some(x=>x.value))){clearTimeout(tp);tp=setTimeout(rada,4000);return}
-gat=1;clearTimeout(tp);removeEventListener('scroll',rit);try{sessionStorage.rbp=1}catch{}pd.hidden=false;pd.offsetWidth;pd.classList.add('atv')};
+gat=1;clearTimeout(tp);removeEventListener('scroll',rit);try{sessionStorage.rbp=1}catch{}pd.hidden=false;pd.offsetWidth;pd.classList.add('atv');
+// pie pieteikuma formas logs pats aizveras
+if(fm)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();pd.classList.remove('atv');setTimeout(()=>pd.hidden=true,450)}).observe(fm.closest('.b'))};
 const rit=()=>{if(scrollY>innerHeight*1.6){removeEventListener('scroll',rit);rada()}};addEventListener('scroll',rit,{passive:true});tp=setTimeout(rada,15000)}}
 // pirms / pēc
 $$('.sld').forEach(s=>{const r=$('input',s),set=v=>{s.style.setProperty('--p',v+'%')};let pask=0;
