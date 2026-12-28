@@ -1,7 +1,7 @@
 (()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],D=window.RB,t=D.t,P=D.p,I=D.b+'img/';
 const kust=!matchMedia('(prefers-reduced-motion:reduce)').matches;
 // galvene
-const top=$('.top'),iz=$('.izv');const sk=()=>top.classList.toggle('c1',scrollY>60);addEventListener('scroll',sk,{passive:true});sk();
+const top=$('.top'),iz=$('.izv');const sk=()=>top.classList.toggle('c1',scrollY>30);addEventListener('scroll',sk,{passive:true});sk();
 iz.onclick=()=>{const v=top.classList.toggle('vala');iz.setAttribute('aria-expanded',v)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&top.classList.contains('vala')){iz.click();iz.focus()}});
 $$('.top nav a').forEach(a=>a.addEventListener('click',()=>{if(top.classList.contains('vala'))iz.click()}));
@@ -16,7 +16,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-obj]'),v=e
 // sākuma ainas
 const ain=$$('.aina');if(ain.length){const pg=$$('.hero h1 button'),op=$('.objp');let c=0,tm,busy=0,sol=0;
 const go=n=>{if(n===c||busy)return;busy=1;const a=ain[c],b=ain[n],im=$('img',b);if(im.dataset.src){im.srcset=im.dataset.set;im.src=im.dataset.src;delete im.dataset.src}
-const dar=()=>{pg.forEach((x,i)=>x.setAttribute('aria-pressed',i===n));const o=D.h[n];op.href=o.u;op.innerHTML=`<b>${o.b}</b><span>${o.s}</span><em>${o.l}</em>`;b.classList.add('nak');let bg=0;const beigt=()=>{if(bg)return;bg=1;a.classList.remove('ir');b.classList.add('ir');b.classList.remove('nak');c=n;busy=0};b.addEventListener('animationend',e=>{if(e.target===b)beigt()},{once:true});setTimeout(beigt,1200)};
+const dar=()=>{pg.forEach((x,i)=>x.setAttribute('aria-pressed',i===n));const o=D.h[n];op.href=o.u;$('span',op).textContent=op.textContent.split(':')[0]+`: ${o.b}, ${o.s}`;b.classList.add('nak');let bg=0;const beigt=()=>{if(bg)return;bg=1;a.classList.remove('ir');b.classList.add('ir');b.classList.remove('nak');c=n;busy=0};b.addEventListener('animationend',e=>{if(e.target===b)beigt()},{once:true});setTimeout(beigt,1200)};
 (im.decode?im.decode():Promise.resolve()).then(dar,dar)};
 pg.forEach((x,i)=>x.onclick=()=>{clearInterval(tm);go(i)});
 if(kust)tm=setInterval(()=>{if(document.hidden)return;go((c+1)%3);if(++sol>=3)clearInterval(tm)},5200);
@@ -51,7 +51,7 @@ rad();zim();let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(zim,60
 // projektu saraksts
 const rz=$('.rezg[data-visi]');if(rz){const li=$$('li',rz),fb=$$('.mekl button'),q=$('.mekl input'),sk2=$('.skaits');let f='*';
 const nor=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const fil=()=>{const w=nor(q.value.trim());let n=0;li.forEach(l=>{const p=P[+$('button',l).dataset.obj],o=(f==='*'||p.k===f||p.t===f||(f==='akt'&&p.a))&&(!w||nor([p.n,p.v,p.c,p.g].join(' ')).includes(w));l.hidden=!o;n+=o});sk2.textContent=n?`${n} ${t.obj}`:t.nav};
+const fil=()=>{const w=nor(q.value.trim());let n=0;li.forEach(l=>{const p=P[+$('button',l).dataset.obj],o=(f==='*'||p.k===f||p.t===f||(f==='akt'&&p.a))&&(!w||nor([p.n,p.v,p.c,p.g].join(' ')).includes(w));l.hidden=!o;n+=o});sk2.textContent=n?`${n} ${(document.documentElement.lang==='en'?n===1:n%10===1&&n%100!==11)?t.ob1:t.obj}`:t.nav};
 const lik=x=>{f=x;fb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===x));fil()};
 fb.forEach(b=>b.onclick=()=>lik(b.dataset.f));q.oninput=fil;const h=location.hash.slice(1);if(fb.some(b=>b.dataset.f===h)){lik(h);setTimeout(()=>$('#saraksts').scrollIntoView(),50)}else fil()}
 // izvēle un forma
