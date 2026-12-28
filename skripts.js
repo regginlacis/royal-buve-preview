@@ -19,11 +19,18 @@ const go=n=>{if(n===c||busy)return;busy=1;const a=ain[c],b=ain[n],im=$('img',b);
 const dar=()=>{pg.forEach((x,i)=>x.setAttribute('aria-pressed',i===n));const o=D.h[n];op.href=o.u;$('span',op).textContent=op.textContent.split(':')[0]+`: ${o.b}, ${o.s}`;b.classList.add('nak');let bg=0;const beigt=()=>{if(bg)return;bg=1;a.classList.remove('ir');b.classList.add('ir');b.classList.remove('nak');c=n;busy=0};b.addEventListener('animationend',e=>{if(e.target===b)beigt()},{once:true});setTimeout(beigt,1200)};
 (im.decode?im.decode():Promise.resolve()).then(dar,dar)};
 let pask=0;pg.forEach((x,i)=>x.onclick=()=>{pask=1;clearTimeout(tm);go(i)});
-const solis=()=>{if(!document.hidden){go((c+1)%3);sol++}if(sol<3)tm=setTimeout(solis,4200)};if(kust)addEventListener('load',()=>{if(!pask)tm=setTimeout(solis,1500)});
+const solis=()=>{if(!document.hidden){go((c+1)%3);sol++}if(sol<3)tm=setTimeout(solis,4200)};addEventListener('load',()=>{if(!pask)tm=setTimeout(solis,1500)});
 addEventListener('load',()=>setTimeout(()=>ain.forEach(a=>{const i=$('img',a);if(i.dataset.src){i.srcset=i.dataset.set;i.src=i.dataset.src;delete i.dataset.src}}),300))}
 // šobrīd būvējam: bilde seko rindai
 const bi=$('.bimg');if(bi)$$('.buv li button').forEach(x=>{const r=()=>{bi.src=I+P[x.dataset.obj].i+'-s.webp'};x.addEventListener('pointerenter',r);x.addEventListener('focus',r)});
 const vr=$('.vairs');if(vr)vr.onclick=()=>{const s=vr.closest('.gs');s.classList.add('viss');$$('li button',s)[8].focus({preventScroll:true})};
+// piedāvājums: vienreiz apmeklējumā, netraucē formai, logam un izvēlnei
+const pd=$('.pied');if(pd){let bija;try{bija=sessionStorage.rbp}catch{}
+const ciet=()=>{pd.classList.remove('atv');setTimeout(()=>pd.hidden=true,400)};$('.aiz2',pd).onclick=ciet;addEventListener('keydown',e=>{if(e.key==='Escape'&&!pd.hidden&&!dlg.open)ciet()});
+if(!bija){let gat=0,tp;const fm=$('.forma');const rada=()=>{if(gat)return;const r=fm&&fm.closest('.b').getBoundingClientRect();
+if(document.hidden||dlg.open||top.classList.contains('vala')||(r&&r.top<innerHeight&&r.bottom>0)||(fm&&[...fm.querySelectorAll('input:not([type=checkbox]),textarea')].some(x=>x.value))){clearTimeout(tp);tp=setTimeout(rada,4000);return}
+gat=1;clearTimeout(tp);removeEventListener('scroll',rit);try{sessionStorage.rbp=1}catch{}pd.hidden=false;pd.offsetWidth;pd.classList.add('atv')};
+const rit=()=>{if(scrollY>innerHeight*1.6){removeEventListener('scroll',rit);rada()}};addEventListener('scroll',rit,{passive:true});tp=setTimeout(rada,15000)}}
 // pirms / pēc
 $$('.sld').forEach(s=>{const r=$('input',s),set=v=>{s.style.setProperty('--p',v+'%')};let pask=0;
 r.oninput=()=>{pask=1;set(r.value)};r.addEventListener('pointerdown',()=>pask=1);
