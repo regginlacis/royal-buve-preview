@@ -23,6 +23,7 @@ const solis=()=>{if(!document.hidden){go((c+1)%3);sol++}if(sol<3)tm=setTimeout(s
 addEventListener('load',()=>setTimeout(()=>ain.forEach(a=>{const i=$('img',a);if(i.dataset.src){i.srcset=i.dataset.set;i.src=i.dataset.src;delete i.dataset.src}}),300))}
 // šobrīd būvējam: bilde seko rindai
 const bi=$('.bimg');if(bi)$$('.buv li button').forEach(x=>{const r=()=>{bi.src=I+P[x.dataset.obj].i+'-s.webp'};x.addEventListener('pointerenter',r);x.addEventListener('focus',r)});
+const vr=$('.vairs');if(vr)vr.onclick=()=>{const s=vr.closest('.gs');s.classList.add('viss');$$('li button',s)[8].focus({preventScroll:true})};
 // pirms / pēc
 $$('.sld').forEach(s=>{const r=$('input',s),set=v=>{s.style.setProperty('--p',v+'%')};let pask=0;
 r.oninput=()=>{pask=1;set(r.value)};r.addEventListener('pointerdown',()=>pask=1);
@@ -60,9 +61,14 @@ fb.forEach(b=>b.onclick=()=>lik(b.dataset.f));q.oninput=fil;const h=location.has
 const fo=$('.forma');if(fo){const rd=$$('.ekas input'),ci=$('.cilv',fo),li=$('.lidz ul');
 const mai=()=>{const v=(rd.find(r=>r.checked)||{}).value;if(!v)return;const c=D.c[v]||D.c.cits;ci.innerHTML=`<p><b>${c.n}</b>${c.a}</p><a href="tel:+371${c.t.replace(/ /g,'')}">${c.t}</a>`;
 if(li){const l=P.map((p,i)=>[p,i]).filter(([p])=>v==='cits'?p.t==='publ'&&!p.a:p.t===v&&!p.a&&p.i!=='009').slice(0,3);li.innerHTML=l.map(([p,i])=>`<li><button type="button" data-obj="${i}"><img src="${I+p.i}-s.webp" alt="" loading="lazy" width="560" height="420">${p.v}</button></li>`).join('')}};
-rd.forEach(r=>r.onchange=mai);mai();
-fo.onsubmit=async e=>{e.preventDefault();const z=$('.zina',fo),d=new FormData(fo),ek=rd.find(r=>r.checked);if(ek)d.set(t.eka,ek.dataset.n);
+const ep=new URLSearchParams(location.search).get('eka'),er=rd.find(r=>r.value===ep);if(er)er.checked=true;rd.forEach(r=>r.onchange=mai);mai();
+const pb=$('.poga',fo),kp=$('.kop',fo);let msg='',iet=0;
+$$('[required]',fo).forEach(x=>{const c=()=>x.setCustomValidity(!x.value.trim()?t.tuks:x.type==='tel'&&x.value.replace(/\D/g,'').length<8?t.nr:'');x.addEventListener('input',c);c()});
+kp.onclick=async()=>{const z=$('.zina',fo);try{await navigator.clipboard.writeText(msg);z.textContent=t.kop}catch{z.textContent=msg}};
+fo.onsubmit=async e=>{e.preventDefault();if(iet)return;const z=$('.zina',fo),d=new FormData(fo),ek=rd.find(r=>r.checked);if(ek)d.set(t.eka,ek.dataset.n);
 if(d.get('bot'))return;d.delete('bot');const u=fo.dataset.adrese;
-if(u){try{const r=await fetch(u,{method:'POST',headers:{Accept:'application/json'},body:d});if(!r.ok)throw 0;fo.reset();z.textContent=t.ok}catch{z.textContent=t.err}return}
-const s=[...d].filter(([,v])=>v).map(([k,v])=>`${k}: ${v}`).join('\n');location.href=`mailto:info@royalbuve.lv?subject=${encodeURIComponent(t.tema+(ek?': '+ek.dataset.n:''))}&body=${encodeURIComponent(s)}`;z.textContent=t.mail}}
+if(u){iet=1;pb.disabled=true;z.textContent=t.suta;try{const r=await fetch(u,{method:'POST',headers:{Accept:'application/json'},body:d,signal:AbortSignal.timeout(20000)});if(!r.ok)throw 0;fo.reset();$$('[required]',fo).forEach(x=>x.dispatchEvent(new Event('input')));z.textContent=t.ok}catch{z.textContent=t.err}iet=0;pb.disabled=false;return}
+const s=[...d].filter(([,v])=>v).map(([k,v])=>`${k}: ${v}`).join('\n');msg=s;kp.hidden=false;const sak=`mailto:info@royalbuve.lv?subject=${encodeURIComponent(t.tema+(ek?': '+ek.dataset.n:''))}&body=`,dl=x=>encodeURIComponent(x).length;
+const e2=[...d].filter(([,v])=>v),ga=dl(s)>1700;let bo=s;if(ga){const da=$('textarea',fo).name;let v=[...d.get(da)];while(v.length&&dl(bo)>1700){v=v.slice(0,-20);bo=e2.map(([k,x])=>`${k}: ${k===da?v.join('')+'…':x}`).join('\n')}}
+location.href=sak+encodeURIComponent(bo);z.textContent=ga?t.gars:t.mail}}
 })();
