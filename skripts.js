@@ -69,13 +69,11 @@ const fo=$('.forma');if(fo){const rd=$$('.ekas input'),ci=$('.cilv',fo),li=$('.l
 const mai=()=>{const v=(rd.find(r=>r.checked)||{}).value;if(!v)return;const c=D.c[v]||D.c.cits;ci.innerHTML=`<p><b>${c.n}</b>${c.a}</p><a href="tel:+371${c.t.replace(/ /g,'')}">${c.t}</a>`;
 if(li){const l=P.map((p,i)=>[p,i]).filter(([p])=>v==='cits'?p.t==='publ'&&!p.a:p.t===v&&!p.a&&p.i!=='009').slice(0,3);li.innerHTML=l.map(([p,i])=>`<li><button type="button" data-obj="${i}"><img src="${I+p.i}-s.webp" alt="" loading="lazy" width="560" height="420">${p.v}</button></li>`).join('')}};
 const ep=new URLSearchParams(location.search).get('eka'),er=rd.find(r=>r.value===ep);if(er)er.checked=true;rd.forEach(r=>r.onchange=mai);mai();
-const pb=$('.poga',fo),kp=$('.kop',fo);let msg='',iet=0;
+const pb=$('.poga',fo);let iet=0;
 $$('[required]',fo).forEach(x=>{const c=()=>x.setCustomValidity(!x.value.trim()?t.tuks:x.type==='tel'&&x.value.replace(/\D/g,'').length<8?t.nr:'');x.addEventListener('input',c);c()});
-kp.onclick=async()=>{const z=$('.zina',fo);try{await navigator.clipboard.writeText(msg);z.textContent=t.kop}catch{z.textContent=msg}};
 fo.onsubmit=async e=>{e.preventDefault();if(iet)return;const z=$('.zina',fo),d=new FormData(fo),ek=rd.find(r=>r.checked);if(ek)d.set(t.eka,ek.dataset.n);
-if(d.get('bot'))return;d.delete('bot');const u=fo.dataset.adrese;
-if(u){iet=1;pb.disabled=true;z.textContent=t.suta;try{const r=await fetch(u,{method:'POST',headers:{Accept:'application/json'},body:d,signal:AbortSignal.timeout(20000)});if(!r.ok)throw 0;fo.reset();$$('[required]',fo).forEach(x=>x.dispatchEvent(new Event('input')));z.textContent=t.ok}catch{z.textContent=t.err}iet=0;pb.disabled=false;return}
-const s=[...d].filter(([,v])=>v).map(([k,v])=>`${k}: ${v}`).join('\n');msg=s;kp.hidden=false;const sak=`mailto:info@royalbuve.lv?subject=${encodeURIComponent(t.tema+(ek?': '+ek.dataset.n:''))}&body=`,dl=x=>encodeURIComponent(x).length;
-const e2=[...d].filter(([,v])=>v),ga=dl(s)>1700;let bo=s;if(ga){const da=$('textarea',fo).name;let v=[...d.get(da)];while(v.length&&dl(bo)>1700){v=v.slice(0,-20);bo=e2.map(([k,x])=>`${k}: ${k===da?v.join('')+'…':x}`).join('\n')}}
-location.href=sak+encodeURIComponent(bo);z.textContent=ga?t.gars:t.mail}}
+if(d.get('bot'))return;d.delete('bot');const u=fo.dataset.adrese;iet=1;pb.disabled=true;z.textContent=t.suta;
+try{if(u){const r=await fetch(u,{method:'POST',headers:{Accept:'application/json'},body:d,signal:AbortSignal.timeout(20000)});if(!r.ok)throw 0}fo.reset();location.href=fo.dataset.paldies}catch{z.textContent=t.err}iet=0;pb.disabled=false}}
+// partneru rinda apstājas, kamēr pirksts ir uz tās
+const sr=$('.slide');if(sr){sr.addEventListener('touchstart',()=>sr.classList.add('stav'),{passive:true});for(const n of['touchend','touchcancel'])sr.addEventListener(n,()=>setTimeout(()=>sr.classList.remove('stav'),1500))}
 })();

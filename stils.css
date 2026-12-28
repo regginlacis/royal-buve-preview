@@ -284,3 +284,16 @@ footer{background:var(--grafits);color:#eef0f3;border-radius:var(--stura);paddin
 .laukums{display:block;min-height:0}.laukums>img{position:static;height:auto;aspect-ratio:1/1}.laukums>div{padding:22px var(--mala) 26px;max-width:none}}
 @keyframes paradas{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.aina.nak{clip-path:none;animation:paradas .7s linear!important;animation-duration:.7s!important}.aina.nak img{animation:none!important}}
+/* partneru rinda, paldies lapa, tests */
+.part{padding-inline:0}.part h2{padding-inline:var(--mala)}
+.slide{display:flex;width:max-content;animation:rinda 70s linear infinite}
+.slide .logos{display:flex;flex:none;align-items:center;gap:0}.slide li{padding:0 34px}.slide img{height:46px;max-height:none;max-width:none;width:auto}
+.slide:hover,.slide.stav{animation-play-state:paused}
+@keyframes rinda{to{transform:translateX(-50%)}}
+@media (max-width:640px){.slide{animation-duration:55s}.slide li{padding:0 22px}.slide img{height:38px}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none!important;width:auto;padding-inline:var(--mala)}.slide .logos{flex-wrap:wrap;gap:22px 0;flex:1}.slide .logos+.logos{display:none}}
+.tests{margin-top:14px;padding:12px 16px;border:1.5px dashed var(--granats);border-radius:var(--r);font-size:15px;font-weight:600;line-height:1.4}
+.zina:empty{display:none}
+.paldies{min-height:min(78svh,760px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-top:150px}.paldies>p{color:#d5d9df;margin-top:22px}.paldies .tests{color:#fff;border-color:#e0596a;margin-top:22px}
+.piekr a{color:#eef0f3}
+.forma .tests{color:var(--tinte)}
