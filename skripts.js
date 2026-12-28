@@ -18,9 +18,9 @@ const ain=$$('.aina');if(ain.length){const pg=$$('.hero h1 button'),op=$('.objp'
 const go=n=>{if(n===c||busy)return;busy=1;const a=ain[c],b=ain[n],im=$('img',b);if(im.dataset.src){im.srcset=im.dataset.set;im.src=im.dataset.src;delete im.dataset.src}
 const dar=()=>{pg.forEach((x,i)=>x.setAttribute('aria-pressed',i===n));const o=D.h[n];op.href=o.u;$('span',op).textContent=op.textContent.split(':')[0]+`: ${o.b}, ${o.s}`;b.classList.add('nak');let bg=0;const beigt=()=>{if(bg)return;bg=1;a.classList.remove('ir');b.classList.add('ir');b.classList.remove('nak');c=n;busy=0};b.addEventListener('animationend',e=>{if(e.target===b)beigt()},{once:true});setTimeout(beigt,1200)};
 (im.decode?im.decode():Promise.resolve()).then(dar,dar)};
-pg.forEach((x,i)=>x.onclick=()=>{clearInterval(tm);go(i)});
-if(kust)tm=setInterval(()=>{if(document.hidden)return;go((c+1)%3);if(++sol>=3)clearInterval(tm)},5200);
-addEventListener('load',()=>setTimeout(()=>ain.forEach(a=>{const i=$('img',a);if(i.dataset.src){i.srcset=i.dataset.set;i.src=i.dataset.src;delete i.dataset.src}}),900))}
+let pask=0;pg.forEach((x,i)=>x.onclick=()=>{pask=1;clearTimeout(tm);go(i)});
+const solis=()=>{if(!document.hidden){go((c+1)%3);sol++}if(sol<3)tm=setTimeout(solis,4200)};if(kust)addEventListener('load',()=>{if(!pask)tm=setTimeout(solis,1500)});
+addEventListener('load',()=>setTimeout(()=>ain.forEach(a=>{const i=$('img',a);if(i.dataset.src){i.srcset=i.dataset.set;i.src=i.dataset.src;delete i.dataset.src}}),300))}
 // pirms / pēc
 $$('.sld').forEach(s=>{const r=$('input',s),set=v=>{s.style.setProperty('--p',v+'%')};let pask=0;
 r.oninput=()=>{pask=1;set(r.value)};r.addEventListener('pointerdown',()=>pask=1);
