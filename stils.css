@@ -262,3 +262,7 @@ footer{background:var(--grafits);color:#eef0f3;border-radius:var(--stura);paddin
 .iela li{width:74vw}.iela img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .kom li{grid-template-columns:minmax(0,1fr) auto;padding:14px 0}.kom div:last-child{align-items:flex-end}.kom a.e{display:none}.kom b{font-size:18px}
 .buv:not(.garais) li button span:last-child{display:none}.rek{gap:16px}}
+/* atrasts stresa testā */
+@media (max-width:1240px){.top.vala{max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}}
+@media (max-height:520px) and (min-width:641px){.phero,.phero.zems{min-height:0;padding-top:150px}.top.vala nav{font-size:19px}.top.vala nav a{padding:9px 0}}
+@media (max-width:350px){.veidi a{grid-template-columns:76px minmax(0,1fr);gap:4px 12px}.veidi h3{font-size:18.5px;hyphens:auto;overflow-wrap:anywhere}}
